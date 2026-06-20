@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeSync | Your Personal Life Dashboard</title>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Style Sheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= AUTH OVERLAY SECTION ================= -->
+  <div id="auth-container" class="auth-wrapper">
+    <div class="auth-card">
+      <!-- Left side illustration panel -->
+      <div class="auth-illustration-panel">
+        <img src="login_illustration.png" alt="LifeSync Illustration" class="auth-panel-img">
+        <div class="auth-panel-overlay">
+          <h3>One Place for Everything</h3>
+          <p>Track your studies, build fitness habits, monitor expenses, and achieve your personal goals with ease.</p>
+        </div>
+      </div>
+
+      <!-- Right side forms panel -->
+      <div class="auth-forms-panel">
+        <div class="auth-header">
+          <div class="logo">
+            <i data-lucide="activity" class="logo-icon"></i>
+            <span>LifeSync</span>
+          </div>
+          <h2>Synchronize Your Life</h2>
+          <p id="auth-subtitle">Log in to view your dashboard</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <div class="input-icon-wrapper">
+              <i data-lucide="mail"></i>
+              <input type="email" id="login-email" required placeholder="name@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-icon-wrapper">
+              <i data-lucide="lock"></i>
+              <input type="password" id="login-password" required placeholder="••••••••">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit-btn">Sign In</button>
+          <p class="auth-switch">Don't have an account? <a href="#" id="to-signup">Sign Up</a></p>
+          <div class="guest-bypass">
+            <button type="button" id="guest-login-btn" class="btn btn-secondary">Try Guest Account</button>
+          </div>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signup-form" class="auth-form hidden">
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <div class="input-icon-wrapper">
+              <i data-lucide="user"></i>
+              <input type="text" id="signup-name" required placeholder="John Doe">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email Address</label>
+            <div class="input-icon-wrapper">
+              <i data-lucide="mail"></i>
+              <input type="email" id="signup-email" required placeholder="name@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="input-icon-wrapper">
+              <i data-lucide="lock"></i>
+              <input type="password" id="signup-password" required placeholder="••••••••">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit-btn">Create Account</button>
+          <p class="auth-switch">Already have an account? <a href="#" id="to-login">Sign In</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= APP CONTAINER ================= -->
+  <div id="app-container" class="app-layout hidden">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i data-lucide="activity" class="logo-icon"></i>
+          <span>LifeSync</span>
+        </div>
+        <button id="close-sidebar-btn" class="mobile-only-btn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#" class="nav-link active" data-target="home">
+              <i data-lucide="home"></i>
+              <span>Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="dashboard">
+              <i data-lucide="layout-dashboard"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="tasks">
+              <i data-lucide="check-square"></i>
+              <span>Tasks</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="study">
+              <i data-lucide="book-open"></i>
+              <span>Study Tracker</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="fitness">
+              <i data-lucide="dumbbell"></i>
+              <span>Fitness Tracker</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="expenses">
+              <i data-lucide="credit-card"></i>
+              <span>Expenses</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="goals">
+              <i data-lucide="award"></i>
+              <span>Goals</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="profile">
+              <i data-lucide="user-cog"></i>
+              <span>Profile</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer User Profile -->
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="avatar" id="avatar-display">JD</div>
+          <div class="user-info">
+            <span class="user-name" id="user-display-name">John Doe</span>
+            <span class="user-role">Premium Member</span>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn-logout" title="Log Out">
+          <i data-lucide="log-out"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top header (Header bar) -->
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-toggle" class="btn-icon">
+            <i data-lucide="menu"></i>
+          </button>
+          <h1 id="current-view-title">Welcome Back</h1>
+        </div>
+        <div class="header-right">
+          <div class="current-date">
+            <i data-lucide="calendar"></i>
+            <span id="header-date">June 20, 2026</span>
+          </div>
+          <div class="notification-badge">
+            <i data-lucide="bell"></i>
+            <span class="badge-dot"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="view-viewport">
+
+        <!-- ================= VIEW: HOME ================= -->
+        <section id="view-home" class="view-pane active">
+          <div class="hero-card">
+            <div class="hero-content">
+              <h2>Good day, <span class="greeting-name" id="home-greeting-name">John</span>!</h2>
+              <p>Keep your daily goals aligned. Here is a quick snapshot of your life progress today.</p>
+              <div class="quick-status-bar">
+                <span class="status-pill"><i data-lucide="clock"></i> Today: <strong id="home-study-progress">0 hrs</strong> studied</span>
+                <span class="status-pill"><i data-lucide="droplet"></i> Water: <strong id="home-water-progress">0 ml</strong> consumed</span>
+                <span class="status-pill"><i data-lucide="check-circle"></i> Tasks: <strong id="home-task-progress">0/0</strong> completed</span>
+              </div>
+            </div>
+            <div class="hero-graphic">
+              <i data-lucide="sparkles" class="floating-icon"></i>
+            </div>
+          </div>
+
+          <!-- Quick Stats Cards Grid -->
+          <div class="stats-grid">
+            <div class="stat-card blue">
+              <div class="stat-icon"><i data-lucide="book-open"></i></div>
+              <div class="stat-details">
+                <h3>Study Logged</h3>
+                <p class="stat-value" id="stat-study-hours">0.0 hrs</p>
+                <p class="stat-meta">Daily target: <span id="target-study-hours">4.0</span> hrs</p>
+              </div>
+            </div>
+
+            <div class="stat-card purple">
+              <div class="stat-icon"><i data-lucide="droplet"></i></div>
+              <div class="stat-details">
+                <h3>Water Consumed</h3>
+                <p class="stat-value" id="stat-water-intake">0 ml</p>
+                <p class="stat-meta">Daily target: <span id="target-water-intake">2500</span> ml</p>
+              </div>
+            </div>
+
+            <div class="stat-card green">
+              <div class="stat-icon"><i data-lucide="check-square"></i></div>
+              <div class="stat-details">
+                <h3>Task Completion</h3>
+                <p class="stat-value" id="stat-task-completion">0%</p>
+                <p class="stat-meta"><span id="stat-tasks-left">0</span> tasks pending</p>
+              </div>
+            </div>
+
+            <div class="stat-card orange">
+              <div class="stat-icon"><i data-lucide="credit-card"></i></div>
+              <div class="stat-details">
+                <h3>Today's Expenses</h3>
+                <p class="stat-value" id="stat-expense-value">$0.00</p>
+                <p class="stat-meta">Current Month Total: <span id="stat-monthly-expense">$0.00</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Summary Sections -->
+          <div class="dashboard-secondary-grid">
+            <div class="card summary-card">
+              <div class="card-header">
+                <h3>Active Goals</h3>
+                <a href="#" class="view-link" data-link="goals">Manage Goals <i data-lucide="arrow-right"></i></a>
+              </div>
+              <div class="card-body" id="home-goals-list">
+                <!-- Dynamic Content -->
+                <p class="placeholder-text">No active goals yet. Go to Goals to set one!</p>
+              </div>
+            </div>
+
+            <div class="card summary-card">
+              <div class="card-header">
+                <h3>Motivation Quote</h3>
+              </div>
+              <div class="card-body quote-body">
+                <p class="quote-text">"The secret of getting ahead is getting started."</p>
+                <span class="quote-author">— Mark Twain</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: DASHBOARD ================= -->
+        <section id="view-dashboard" class="view-pane">
+          <div class="dashboard-complex-grid">
+            <!-- Left Side: Interactive Widgets -->
+            <div class="dashboard-col">
+              
+              <!-- Today's Tasks Widget -->
+              <div class="card widget-card">
+                <div class="card-header">
+                  <h3><i data-lucide="check-square" class="header-icon green"></i> Today's Tasks</h3>
+                  <a href="#" class="view-link" data-link="tasks">Tasks Page</a>
+                </div>
+                <div class="card-body">
+                  <div class="widget-list" id="dash-tasks-list">
+                    <!-- Dynamic -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Study Tracker Progress Widget -->
+              <div class="card widget-card">
+                <div class="card-header">
+                  <h3><i data-lucide="book-open" class="header-icon blue"></i> Daily Study Progress</h3>
+                  <a href="#" class="view-link" data-link="study">Study Log</a>
+                </div>
+                <div class="card-body">
+                  <div class="radial-progress-wrapper">
+                    <div class="radial-bar" id="study-progress-circle">
+                      <div class="radial-inner">
+                        <span id="study-circle-percentage">0%</span>
+                      </div>
+                    </div>
+                    <div class="radial-stats">
+                      <p><strong>Today's Total:</strong> <span id="dash-study-hours-logged">0 hrs</span></p>
+                      <p><strong>Status:</strong> <span id="dash-study-status">Not started yet</span></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Side: Fitness and Financial Widgets -->
+            <div class="dashboard-col">
+              
+              <!-- Fitness Overview Widget -->
+              <div class="card widget-card">
+                <div class="card-header">
+                  <h3><i data-lucide="dumbbell" class="header-icon purple"></i> Fitness & Water Overview</h3>
+                  <a href="#" class="view-link" data-link="fitness">Fitness Page</a>
+                </div>
+                <div class="card-body">
+                  <div class="fitness-dash-summary">
+                    <!-- Water quick add log -->
+                    <div class="water-widget">
+                      <div class="water-header">
+                        <span>Water Intake</span>
+                        <span id="dash-water-text">0 / 2500 ml</span>
+                      </div>
+                      <div class="progress-bar-container">
+                        <div class="progress-bar cyan-bar" id="dash-water-bar" style="width: 0%"></div>
+                      </div>
+                      <div class="water-actions">
+                        <button class="btn btn-sm btn-cyan" id="btn-water-250">+250ml</button>
+                        <button class="btn btn-sm btn-cyan" id="btn-water-500">+500ml</button>
+                      </div>
+                    </div>
+
+                    <div class="fitness-grid-mini">
+                      <div class="mini-card">
+                        <span class="mini-label">Latest Weight</span>
+                        <span class="mini-val" id="dash-fitness-weight">-- kg</span>
+                      </div>
+                      <div class="mini-card">
+                        <span class="mini-label">BMI Category</span>
+                        <span class="mini-val" id="dash-fitness-bmi">--</span>
+                      </div>
+                      <div class="mini-card">
+                        <span class="mini-label">Workouts Logged</span>
+                        <span class="mini-val" id="dash-fitness-workouts">0</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Expense Overview Widget -->
+              <div class="card widget-card">
+                <div class="card-header">
+                  <h3><i data-lucide="credit-card" class="header-icon orange"></i> Expense Summary</h3>
+                  <a href="#" class="view-link" data-link="expenses">Expenses Page</a>
+                </div>
+                <div class="card-body">
+                  <div class="expense-dash-chart">
+                    <canvas id="expenseSummaryChart" height="150"></canvas>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: TASKS ================= -->
+        <section id="view-tasks" class="view-pane">
+          <div class="tracker-layout">
+            <!-- Form Block -->
+            <div class="card form-card">
+              <div class="card-header">
+                <h3>Add New Task</h3>
+              </div>
+              <div class="card-body">
+                <form id="task-add-form">
+                  <div class="form-group">
+                    <label for="task-text">Task Description</label>
+                    <input type="text" id="task-text" required placeholder="e.g. Read research paper">
+                  </div>
+                  <div class="form-group">
+                    <label for="task-category">Category</label>
+                    <select id="task-category">
+                      <option value="Personal">Personal</option>
+                      <option value="Work">Work</option>
+                      <option value="Study">Study</option>
+                      <option value="Fitness">Fitness</option>
+                      <option value="Finance">Finance</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="task-deadline">Due Date (Optional)</label>
+                    <input type="date" id="task-deadline">
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">Add Task</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- List Block -->
+            <div class="card list-card">
+              <div class="card-header flex-header">
+                <h3>Tasks List</h3>
+                <div class="filter-controls">
+                  <button class="filter-btn active" data-filter="all">All</button>
+                  <button class="filter-btn" data-filter="active">Active</button>
+                  <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="scroll-table-wrapper">
+                  <ul class="task-list" id="task-list-items">
+                    <!-- Dynamic tasks -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: STUDY TRACKER ================= -->
+        <section id="view-study" class="view-pane">
+          <div class="tracker-layout">
+            <!-- Form Block -->
+            <div class="card form-card">
+              <div class="card-header">
+                <h3>Log Study Session</h3>
+              </div>
+              <div class="card-body">
+                <form id="study-log-form">
+                  <div class="form-group">
+                    <label for="study-subject">Subject/Topic Name</label>
+                    <input type="text" id="study-subject" required placeholder="e.g. Machine Learning, Physics">
+                  </div>
+                  <div class="form-group">
+                    <label for="study-duration">Hours Studied</label>
+                    <input type="number" step="0.1" min="0.1" max="24" id="study-duration" required placeholder="e.g. 2.5">
+                  </div>
+                  <div class="form-group">
+                    <label for="study-date">Session Date</label>
+                    <input type="date" id="study-date" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">Log Session</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- List Block -->
+            <div class="card list-card">
+              <div class="card-header flex-header">
+                <h3>Study Session History</h3>
+                <div class="header-summary">
+                  Daily Total: <strong id="study-history-daily-total">0 hrs</strong>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="scroll-table-wrapper">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Subject</th>
+                        <th>Duration</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="study-history-table">
+                      <!-- Dynamic -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: FITNESS TRACKER ================= -->
+        <section id="view-fitness" class="view-pane">
+          <!-- Multi Column Layout for Fitness features -->
+          <div class="fitness-complex-layout">
+            <!-- Column 1: Workout Logging & History -->
+            <div class="fitness-col">
+              <div class="card">
+                <div class="card-header">
+                  <h3>Log Workout Session</h3>
+                </div>
+                <div class="card-body">
+                  <form id="workout-log-form">
+                    <div class="form-group">
+                      <label for="workout-type">Activity / Workout Type</label>
+                      <input type="text" id="workout-type" required placeholder="e.g. Running, Strength Training">
+                    </div>
+                    <div class="form-group">
+                      <label for="workout-duration">Duration (Minutes)</label>
+                      <input type="number" min="1" id="workout-duration" required placeholder="e.g. 45">
+                    </div>
+                    <div class="form-group">
+                      <label for="workout-date">Date</label>
+                      <input type="date" id="workout-date" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Log Workout</button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="card mt-20">
+                <div class="card-header">
+                  <h3>Workout Log History</h3>
+                </div>
+                <div class="card-body">
+                  <div class="scroll-table-wrapper max-h-250">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Activity</th>
+                          <th>Duration</th>
+                          <th>Date</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="workout-history-table">
+                        <!-- Dynamic -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 2: Weight tracking, BMI calculator, Water intake -->
+            <div class="fitness-col">
+              <!-- BMI Calculator -->
+              <div class="card">
+                <div class="card-header">
+                  <h3>BMI Calculator & Weight Log</h3>
+                </div>
+                <div class="card-body">
+                  <form id="bmi-calc-form" class="inline-grid-form">
+                    <div class="form-group">
+                      <label for="bmi-weight">Weight (kg)</label>
+                      <input type="number" step="0.1" min="10" id="bmi-weight" placeholder="e.g. 70" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="bmi-height">Height (cm)</label>
+                      <input type="number" min="50" id="bmi-height" placeholder="e.g. 175" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary col-span-2">Calculate & Log Weight</button>
+                  </form>
+
+                  <div id="bmi-result-panel" class="bmi-result hidden mt-15">
+                    <div class="bmi-badge">
+                      <span class="bmi-num" id="bmi-val">22.9</span>
+                      <span class="bmi-label" id="bmi-status">Normal Weight</span>
+                    </div>
+                    <p class="bmi-desc" id="bmi-advice">Your body mass index is in the healthy range.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Weight History Table -->
+              <div class="card mt-20">
+                <div class="card-header">
+                  <h3>Weight History</h3>
+                </div>
+                <div class="card-body">
+                  <div class="scroll-table-wrapper max-h-150">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Weight</th>
+                          <th>Date</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="weight-history-table">
+                        <!-- Dynamic -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detailed Water Intake tracker -->
+              <div class="card mt-20">
+                <div class="card-header flex-header">
+                  <h3>Water Intake Tracker</h3>
+                  <span class="header-summary" id="fitness-water-total">0 / 2500 ml</span>
+                </div>
+                <div class="card-body">
+                  <div class="water-progress-visual">
+                    <div class="water-glass-fill" id="water-cup-fill" style="height: 0%"></div>
+                    <i data-lucide="droplet" class="water-icon"></i>
+                  </div>
+                  <div class="water-buttons-grid mt-15">
+                    <button class="btn btn-secondary" id="btn-water-fit-100">+100ml</button>
+                    <button class="btn btn-secondary" id="btn-water-fit-250">+250ml</button>
+                    <button class="btn btn-secondary" id="btn-water-fit-500">+500ml</button>
+                    <button class="btn btn-warning" id="btn-water-fit-reset">Reset Today</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: EXPENSE TRACKER ================= -->
+        <section id="view-expenses" class="view-pane">
+          <div class="tracker-layout">
+            <!-- Form Block -->
+            <div class="card form-card">
+              <div class="card-header">
+                <h3>Record Expense</h3>
+              </div>
+              <div class="card-body">
+                <form id="expense-log-form">
+                  <div class="form-group">
+                    <label for="expense-desc">Description</label>
+                    <input type="text" id="expense-desc" required placeholder="e.g. Grocery store, Subway ticket">
+                  </div>
+                  <div class="form-group">
+                    <label for="expense-amount">Amount ($)</label>
+                    <input type="number" step="0.01" min="0.01" id="expense-amount" required placeholder="0.00">
+                  </div>
+                  <div class="form-group">
+                    <label for="expense-category">Category</label>
+                    <select id="expense-category" required>
+                      <option value="Food">Food</option>
+                      <option value="Transport">Transport</option>
+                      <option value="Entertainment">Entertainment</option>
+                      <option value="Rent/Bills">Rent & Bills</option>
+                      <option value="Education">Education</option>
+                      <option value="Others">Others</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="expense-date">Expense Date</label>
+                    <input type="date" id="expense-date" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">Record Expense</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- List Block -->
+            <div class="card list-card">
+              <div class="card-header flex-header">
+                <h3>Expense Records</h3>
+                <div class="header-summary">
+                  Total: <strong id="expense-total-display">$0.00</strong>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="scroll-table-wrapper">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="expense-history-table">
+                      <!-- Dynamic -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: GOALS ================= -->
+        <section id="view-goals" class="view-pane">
+          <div class="tracker-layout">
+            <!-- Form Block -->
+            <div class="card form-card">
+              <div class="card-header">
+                <h3>Set New Goal</h3>
+              </div>
+              <div class="card-body">
+                <form id="goal-add-form">
+                  <div class="form-group">
+                    <label for="goal-title">Goal Description</label>
+                    <input type="text" id="goal-title" required placeholder="e.g. Read books, Gym visits">
+                  </div>
+                  <div class="form-group">
+                    <label for="goal-category">Category</label>
+                    <select id="goal-category">
+                      <option value="Personal">Personal Development</option>
+                      <option value="Study">Study / Career</option>
+                      <option value="Fitness">Fitness / Health</option>
+                      <option value="Finance">Financial Goal</option>
+                    </select>
+                  </div>
+                  <div class="form-group-row">
+                    <div class="form-group">
+                      <label for="goal-current">Current Progress</label>
+                      <input type="number" min="0" id="goal-current" required value="0">
+                    </div>
+                    <div class="form-group">
+                      <label for="goal-target">Target Value</label>
+                      <input type="number" min="1" id="goal-target" required value="10">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="goal-deadline">Target Date</label>
+                    <input type="date" id="goal-deadline" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">Set Goal</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Goals Grid View -->
+            <div class="card list-card">
+              <div class="card-header">
+                <h3>Active & Completed Goals</h3>
+              </div>
+              <div class="card-body">
+                <div class="scroll-table-wrapper">
+                  <div class="goals-grid" id="goals-card-items">
+                    <!-- Dynamic goals -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: PROFILE ================= -->
+        <section id="view-profile" class="view-pane">
+          <div class="profile-layout">
+            <!-- Main details card -->
+            <div class="card profile-info-card">
+              <div class="card-body text-center">
+                <div class="profile-avatar-large" id="profile-avatar-large">JD</div>
+                <h2 id="profile-name-title">John Doe</h2>
+                <p class="profile-email-subtitle" id="profile-email-title">john@lifesync.com</p>
+                <div class="profile-meta-badges">
+                  <span class="badge blue"><i data-lucide="shield-check"></i> Active User</span>
+                  <span class="badge purple" id="profile-total-days">Member since June 2026</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile forms settings -->
+            <div class="card profile-settings-card">
+              <div class="card-header">
+                <h3>Update Profile & Goals Settings</h3>
+              </div>
+              <div class="card-body">
+                <form id="profile-settings-form">
+                  <div class="form-section-title">Personal Details</div>
+                  <div class="form-group-row">
+                    <div class="form-group">
+                      <label for="profile-name">Full Name</label>
+                      <input type="text" id="profile-name" required value="John Doe">
+                    </div>
+                    <div class="form-group">
+                      <label for="profile-email">Email Address</label>
+                      <input type="email" id="profile-email" required value="john@lifesync.com" disabled>
+                      <small class="help-text">Email address cannot be changed.</small>
+                    </div>
+                  </div>
+
+                  <div class="form-section-title mt-20">Daily & Weekly Targets</div>
+                  <div class="form-group-grid">
+                    <div class="form-group">
+                      <label for="profile-water-target">Daily Water Target (ml)</label>
+                      <input type="number" min="500" step="50" id="profile-water-target" required value="2500">
+                    </div>
+                    <div class="form-group">
+                      <label for="profile-study-target">Daily Study Target (hrs)</label>
+                      <input type="number" min="0.5" step="0.5" id="profile-study-target" required value="4">
+                    </div>
+                    <div class="form-group">
+                      <label for="profile-workout-target">Weekly Workout Goal (times)</label>
+                      <input type="number" min="1" max="21" id="profile-workout-target" required value="4">
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary mt-20">Save Profile Settings</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= COMMON EDIT MODAL ================= -->
+  <div id="edit-modal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="modal-title">Edit Entry</h3>
+        <button class="modal-close" id="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="modal-edit-form">
+          <!-- Loaded dynamically via JavaScript based on type -->
+          <div id="modal-fields-container"></div>
+          <button type="submit" class="btn btn-primary btn-block mt-15">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Main Code -->
+  <script src="app.js"></script>
+</body>
+</html>
